@@ -3,69 +3,440 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Havurah Dine-Out: Tuscany Grill</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Havurah DineOut Event | Havurah Club</title>
+    <meta name="description" content="Join the Havurah Club for our upcoming DineOut event! Enjoy a wonderful evening of food, conversation, and community.">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
     <style>
-        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .event-card { border-top: 10px solid #721c24; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .event-header { background-color: #fff; padding: 40px 20px; text-align: center; }
-        .detail-box { background-color: #fff; padding: 25px; border-radius: 10px; height: 100%; }
-        .highlight { color: #721c24; font-weight: bold; }
-        .rsvp-section { background-color: #e9ecef; border-radius: 10px; padding: 20px; }
+        :root {
+            --primary: #581c87; /* Deep Purple */
+            --primary-light: #9333ea; /* Bright Purple */
+            --accent: #f59e0b; /* Amber/Gold */
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px; /* Increased base size for senior accessibility */
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.8)), url('images/havurah_dineout_hero.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .club-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.9);
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Main Content Grid */
+        .main-container {
+            max-width: 1200px;
+            margin: -4rem auto 4rem;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Details List */
+        .details-list {
+            list-style: none;
+        }
+
+        .details-list li {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+
+        .details-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-light);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .details-list strong {
+            color: var(--primary);
+        }
+
+        /* Sidebar */
+        .sidebar-card {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sidebar-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .req-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .req-list li {
+            padding: 0.75rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* RSVP Section */
+        .rsvp-section {
+            text-align: center;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            border: 2px dashed var(--primary-light);
+        }
+
+        .phone-number {
+            display: inline-block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .phone-number:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .deadline {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Styles */
+        .rsvp-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            text-align: left;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .phone-alternative {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .main-container {
+                margin-top: -2rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white !important; color: black !important; font-size: 12pt !important; }
+            * { color: black !important; }
+            .hero { height: auto !important; min-height: 0 !important; background: none !important; color: black !important; padding: 0.5rem 0 !important; page-break-after: avoid; }
+            .hero-content { margin: 0 auto; color: black; }
+            .hero h1 { color: black !important; text-shadow: none !important; font-size: 20pt !important; margin-bottom: 0.5rem !important; }
+            .hero p { color: black !important; font-size: 14pt !important; }
+            .club-badge { background: none !important; color: black !important; border: 2px solid black; margin-bottom: 0.5rem !important; }
+            .card { background: white !important; box-shadow: none !important; border: none !important; padding: 0 !important; margin-bottom: 1rem !important; }
+            .main-container { margin: 0 auto !important; max-width: 100%; padding: 0; }
+            .grid { display: block; }
+            .sidebar-card { background: white !important; color: black !important; border: 2px solid black !important; padding: 1rem !important; margin-top: 0 !important; }
+            .sidebar-card h3 { color: black !important; margin-bottom: 0.5rem !important; }
+            .sidebar-card .req-list { margin-top: 0.5rem !important; }
+            .sidebar-card .req-list li { border-color: #ccc !important; padding: 0.5rem 0 !important; }
+            .details-list li { margin-bottom: 0.5rem !important; }
+            .details-list li::before { background: black !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .rsvp-section, .print-btn-container, footer, .submit-btn { display: none !important; }
+            @page { margin: 0.5in; }
+        }
     </style>
 </head>
 <body>
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="event-card bg-white">
-                <div class="event-header">
-                    <h1 class="display-5 fw-bold text-dark">Havurah Happening</h1>
-                    <h2 class="text-secondary mb-4">A Fond Farewell to Tuscany Grill</h2>
-                    <img src="tuscany-grill-photo.jpg" class="img-fluid rounded mb-4" alt="Tuscany Grill" style="max-height: 400px; width: 100%; object-fit: cover;">
-                    <p class="lead">After 40 years of serving our community, the Tuscany Grill is closing for good. Join us for one last group meal!</p>
-                </div>
-
-                <div class="p-4 border-top">
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <div class="detail-box border">
-                                <h4 class="mb-3">📅 When & Where</h4>
-                                <p><strong>Date:</strong> Wednesday, May 27th</p>
-                                <p><strong>Time:</strong> 6:00 p.m.</p>
-                                <p><strong>Location:</strong> 11105 S. Eastern Avenue</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="detail-box border">
-                                <h4 class="mb-3">🍷 Important Info</h4>
-                                <p><strong>Checks:</strong> Separate checks provided.</p>
-                                <p><strong>Limit:</strong> First 50 guests only.</p>
-                                <p><strong>Cuisine:</strong> Italian, Steaks, and Seafood.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-4 bg-light text-center border-top">
-                    <div class="rsvp-section">
-                        <h3 class="mb-3">How to RSVP</h3>
-                        <p>1. Make a check for <span class="highlight">$10 per person</span> to "SCA Community Association, Inc."</p>
-                        <p>2. Place in the <span class="highlight">Havurah Mailbox</span> at Anthem Center.</p>
-                        <p>3. Write <span class="highlight">"Dine Out"</span> and your name(s) on the envelope.</p>
-                        <p class="mt-3"><strong>RSVP Deadline: Wednesday, May 20th</strong></p>
-                        <p class="small text-muted mt-2">Note: Your deposit check will be returned at the venue.</p>
-                    </div>
-                </div>
-
-                <div class="py-3 text-center text-muted border-top bg-white">
-                    <p class="mb-0">SCA Havurah Club &copy; 2026</p>
-                </div>
-            </div>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="club-badge">A Fond Farewell</div>
+            <h1>Farewell Dinner at Tuscany Grill</h1>
+            <p>After 40 wonderful years, Tuscany Grill is closing. Join us for one last great neighborhood meal!</p>
         </div>
-    </div>
-</div>
+    </header>
 
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="grid">
+            
+            <!-- Left Column: Details -->
+            <div class="column">
+                <article class="card">
+                    <div class="print-btn-container" style="text-align: right; margin-bottom: 1rem;">
+                        <button onclick="window.print()" class="submit-btn" style="width: auto; padding: 0.5rem 1rem; font-size: 1rem; background: var(--text-muted);"><span style="margin-right: 8px;">🖨️</span> Print this Page</button>
+                    </div>
+                    <p class="intro-text">
+                        Hi Everyone,<br><br>
+                        After 40 wonderful years of serving our community, Tuscany Grill is closing its doors for good. We are organizing a special Havurah Dine-Out so we can have one last chance to support a favorite neighborhood restaurant and share a great meal together as a group. We hope you will join us to bid them farewell!
+                    </p>
+
+                    <h2>Event Details</h2>
+                    <ul class="details-list">
+                        <li><strong>When:</strong> Wednesday, May 27th</li>
+                        <li><strong>Time:</strong> 6:00 p.m.</li>
+                        <li><strong>Where:</strong> Tuscany Grill - 11105 S. Eastern Avenue</li>
+                        <li><strong>Cuisine:</strong> Italian, Steaks, and Seafood</li>
+                        <li><strong>Payment:</strong> The restaurant will be providing separate checks for our convenience.</li>
+                    </ul>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="https://tuscanygrilllv.com/menu/" target="_blank" class="submit-btn" style="display: inline-block; text-decoration: none; max-width: 300px;">Click HERE to see the menu</a>
+                    </div>
+                </article>
+
+                <article class="card rsvp-section" style="margin-top: 2rem;">
+                    <h2>RSVP Now</h2>
+                    <p>Please RSVP no later than <span class="deadline">Wednesday, May 20th</span> to secure your spot!</p>
+                    
+                    <!-- Netlify Form -->
+                    <form name="dineout-rsvp" method="POST" data-netlify="true" class="rsvp-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required placeholder="e.g. John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Your Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="555-555-5555">
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of People in Your Party</label>
+                            <select id="guests" name="guests">
+                                <option value="1">Just Me (1)</option>
+                                <option value="2">Two People (2)</option>
+                                <option value="3">Three People (3)</option>
+                                <option value="4">Four People (4)</option>
+                                <option value="5">Five People (5)</option>
+                                <option value="6">Six People (6)</option>
+                                <option value="7">Seven People (7)</option>
+                                <option value="8">Full Table of Friends (8)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Send RSVP</button>
+                    </form>
+
+                    <div class="phone-alternative">
+                        <p>Or, you can call our Event Coordinator, <strong>Steve Stern</strong>, directly to reserve your spot:</p>
+                        <a href="tel:7146330792" class="phone-number" style="font-size: 1.5rem; padding: 0.5rem 1.5rem;">714-633-0792</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div class="column">
+                <aside class="card sidebar-card">
+                    <h3>RSVP Instructions</h3>
+                    
+                    <ul class="req-list">
+                        <li><strong>Capacity:</strong> Limited to the first 50 guests!</li>
+                        <li><strong>Deposit Required:</strong> Place a check for $10 per person made out to <em>Sun City Anthem Community Association, Inc.</em></li>
+                        <li><strong>Delivery:</strong> Place the check in the Havurah Mailbox at Anthem Center.</li>
+                        <li><strong>Envelope:</strong> Write "Dine Out" and your name(s) clearly on the outside.</li>
+                        <li><strong>Note:</strong> Your deposit check will be returned to you at the venue. If you don't show up, we cash your check, so be sure to put it on your calendar!</li>
+                    </ul>
+                </aside>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Best regards,<br><strong>Mitchell Stein</strong><br>President, SCA Havurah Club</p>
+    </footer>
+
+    <script>
+        const phoneInput = document.getElementById('phone');
+        if(phoneInput) {
+            phoneInput.addEventListener('input', function (e) {
+                let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+                e.target.value = !x[2] ? x[1] : x[1] + '-' + x[2] + (x[3] ? '-' + x[3] : '');
+            });
+        }
+    </script>
 </body>
 </html>
