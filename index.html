@@ -370,8 +370,10 @@
                     <h2>RSVP Now</h2>
                     <p>Please RSVP no later than <span class="deadline">Wednesday, May 20th</span> to secure your spot!</p>
                     
-                    <!-- Netlify Form -->
-                    <form name="dineout-rsvp" method="POST" data-netlify="true" class="rsvp-form">
+                    <!-- Web3Forms RSVP -->
+                    <form action="https://api.web3forms.com/submit" method="POST" class="rsvp-form">
+                        <input type="hidden" name="access_key" value="6889db33-ac4c-413b-a0d6-ea909998c210">
+                        <input type="hidden" name="subject" value="New RSVP: Tuscany Dinner">
                         <div class="form-group">
                             <label for="name">Your Name</label>
                             <input type="text" id="name" name="name" required placeholder="e.g. John Doe">
